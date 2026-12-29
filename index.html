@@ -3,294 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carlo di Vico</title>
-<meta name="claude:search" content="Sito personale e portfolio di Carlo di Vico, studente magistrale di informatica a Salerno con focus in data science e machine learning. La copertina è una mappa a curve di livello color pesca e prugna: toccandola parte una discesa del gradiente. Contiene presentazione, quattro progetti sviluppati e un’idea premiata (GlaucoScan Kids), studi, competenze e contatti.">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a22);--ink:light-dark(#2b0b33,#ffe9dd);--soft:light-dark(#66476c,#d3b3c4);--peach:light-dark(#ffc6a3,#3a1240);--hot:light-dark(#b81f5c,#ff9a80);--line:light-dark(#e6d3dc,#54305a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,48px)}
-h3{font-size:22px;line-height:1.2}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.band{padding:clamp(52px,8vw,104px) max(5vw,18px)}
-.in{max-width:1180px;margin:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<title>Carlo di Vico, data science e machine learning</title>
+<meta name="description" content="Carlo di Vico studia data science e machine learning all’Università di Salerno e cerca uno stage o un lavoro. Progetti di visione artificiale, analisi dei dati e sviluppo software.">
+<meta name="author" content="Carlo di Vico">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Carlo di Vico, data science e machine learning">
+<meta property="og:description" content="Cerco uno stage o un lavoro in data science e machine learning. Qui trovi i miei progetti, con risultati e codice.">
+<meta name="theme-color" content="#0b4fb0">
+<link rel="icon" href="img/icona.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#progetti">Vai ai progetti</a>
 
-<style>
-.hero{position:relative;height:clamp(660px,90vh,820px);background:var(--peach);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.hero canvas,.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.hero canvas{cursor:crosshair}
-.hero>svg,.top,.say{pointer-events:none}
-.top{position:relative;padding:14px max(5vw,18px) 0}
-nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:clamp(20px,6vh,64px)}
-nav a{pointer-events:auto;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:none}
-nav a:hover{text-decoration:underline}
-h1{font-size:clamp(46px,8vw,92px)}
-.top p{margin-top:16px;font-size:clamp(18px,2vw,21px);line-height:1.4;max-width:21em;font-weight:500}
-.say{position:relative;margin:0 max(5vw,18px) 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;background:var(--bg);padding:12px 16px;border-radius:6px;max-width:660px}
-.say p{flex:1 1 230px;font-size:15px;line-height:1.35}
-.steps{display:flex;gap:6px;pointer-events:auto}
-.steps button{font:500 15px "Familjen Grotesk",system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
-.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-</style>
-<header class="hero" id="inizio">
-  <canvas id="map" role="img" aria-label="Mappa a curve di livello di una funzione di errore, con tre avvallamenti"></canvas>
-  <svg id="path" aria-hidden="true"></svg>
-  <div class="top">
-    <nav aria-label="Sezioni"><a href="#chi-sono">Chi sono</a><a href="#progetti">Progetti</a><a href="#percorso">Percorso</a><a href="#contatti">Contatti</a></nav>
-    <h1>Carlo di Vico</h1>
-    <p>Studio informatica alla magistrale a Salerno, con focus in data science e machine learning.</p>
-  </div>
-  <div class="say">
-    <p id="msg" role="status">Tocca la mappa: la discesa del gradiente parte da lì.</p>
-    <div class="steps" role="group" aria-label="Ampiezza del passo">
-      <button data-lr=".018" aria-pressed="false">Passo corto</button><button data-lr=".06" aria-pressed="true">Medio</button><button data-lr=".34" aria-pressed="false">Lungo</button>
+<header id="inizio">
+  <nav aria-label="Sezioni">
+    <a href="#progetti">Progetti</a>
+    <a href="#competenze">Competenze</a>
+    <a href="#percorso">Percorso</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+
+  <div class="plate hero">
+    <div class="in">
+      <h1>Carlo <span>di Vico</span></h1>
+      <img src="img/foto.jpg" alt="Ritratto di Carlo di Vico" width="234" height="267">
+      <div class="lead">
+        <p class="ask">Cerco uno stage o un lavoro in data science e machine learning.</p>
+        <p>Frequento la magistrale in informatica a Salerno. Lavoro soprattutto con la visione artificiale: immagini mediche, gesti delle mani, segnali stradali.</p>
+        <p class="acts">
+          <a class="btn" href="mailto:divicocarlo97@gmail.com">Scrivimi</a>
+          <a class="btn line" href="https://github.com/CPezz27">GitHub</a>
+          <a class="btn line" href="https://www.linkedin.com/in/carlo-di-vico/">LinkedIn</a>
+        </p>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
-<style>
-.who{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px 6vw;align-items:center}
-.who img{display:block;width:100%;height:auto;aspect-ratio:1;max-width:220px;border-radius:50%}
-.who .txt{display:grid;gap:18px;font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:36em}
-@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.who img{max-width:190px}}
-</style>
-<section class="band" id="chi-sono"><div class="in who">
-  <img src="foto.jpg" alt="Ritratto di Carlo di Vico" width="220" height="220">
-  <div class="txt">
-    <h2>Chi sono</h2>
-    <p>Ho 24 anni e frequento la magistrale in informatica all’Università degli Studi di Salerno, con specializzazione in data science e machine learning.</p>
-    <p>Imparo soprattutto costruendo: finora ho lavorato su immagini mediche, genomi virali, ricerca in linguaggio naturale e risultati di calcio. Cerco progetti concreti in cui mettere alla prova queste competenze e farle crescere.</p>
+<section class="in cams" aria-labelledby="cams-h">
+  <div class="cams-txt">
+    <h2 id="cams-h">Da 2 a 25 immagini al secondo</h2>
+    <p>Un piccolo robot deve riconoscere i segnali stradali mentre si muove. Con due compagni di corso siamo passati dal primo riquadro al secondo. <a href="#segnali">Ecco come</a>.</p>
   </div>
-</div></section>
+  <div class="feeds">
+    <figure>
+      <div class="screen"><canvas data-fps="2" role="img" aria-label="Strada vista dal robot a 2 immagini al secondo: la scena procede a scatti"></canvas><b>2 FPS</b></div>
+      <figcaption>All’inizio: mezzo secondo tra un’immagine e l’altra</figcaption>
+    </figure>
+    <figure>
+      <div class="screen"><canvas data-fps="25" role="img" aria-label="La stessa strada a 25 immagini al secondo: la scena è fluida"></canvas><b>25 FPS</b></div>
+      <figcaption>Alla fine: 40 millisecondi</figcaption>
+    </figure>
+  </div>
+  <p class="note"><button type="button" id="play" hidden>Ferma l’animazione</button><span>Scena ricostruita per questo sito. Le due frequenze sono quelle misurate sul robot.</span></p>
+</section>
 
-<style>
-.work{background:var(--peach)}
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 32px;margin-top:36px}
-.proj .lead{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;gap:20px 36px;align-items:center}
-.proj svg{display:block;width:100%;height:auto;border-radius:6px}
-.proj h3{margin:16px 0 2px;font-size:24px}
-.lead h3{font-size:clamp(28px,3.4vw,38px);margin-top:0}
-.proj p{max-width:36em}
-.proj .ctx{font-weight:500;color:var(--hot-t);margin-bottom:8px}
-.proj .tech{margin-top:8px;font-size:15px}
-.proj a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.work{--hot-t:light-dark(#8f1249,#ffb39e)}
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj .lead{display:block}.lead h3{margin-top:16px}}
-</style>
-<section class="band work" id="progetti"><div class="in">
+<section class="in" id="progetti">
   <h2>Progetti</h2>
-  <div class="proj">
-    <article class="lead">
-      <svg viewBox="0 0 640 360" role="img" aria-label="Illustrazione: uno smartphone inquadra un occhio, tra stelle da gioco">
-        <rect width="640" height="360" fill="#a82a69"/><path d="M0 250C120 200 210 330 350 280S560 210 640 250V360H0z" fill="#701d5e"/>
-        <g fill="#ffb08f"><path id="st" d="M0-20 6-6 20-5 9 5 12 19 0 11-12 19-9 5-20-5-6-6z" transform="translate(66 80) rotate(-12)"/><path d="M0-20 6-6 20-5 9 5 12 19 0 11-12 19-9 5-20-5-6-6z" transform="translate(588 104) rotate(14) scale(1.3)"/><path d="M0-20 6-6 20-5 9 5 12 19 0 11-12 19-9 5-20-5-6-6z" transform="translate(70 262) rotate(20) scale(.8)"/></g>
-        <g transform="rotate(-5 320 180)">
-          <rect x="132" y="74" width="396" height="224" rx="30" fill="#2b0b33" opacity=".45"/>
-          <rect x="122" y="62" width="396" height="224" rx="30" fill="#2b0b33"/><rect x="136" y="76" width="368" height="196" rx="18" fill="#ffc6a3"/>
-          <path d="M178 176C228 92 412 92 462 176 412 258 228 258 178 176z" fill="#fff"/>
-          <circle cx="320" cy="174" r="62" fill="#d8456c"/><circle cx="320" cy="174" r="46" fill="#a82a69"/><circle cx="320" cy="174" r="27" fill="#2b0b33"/><circle cx="341" cy="152" r="11" fill="#fff"/>
-          <path d="M178 176C228 92 412 92 462 176" fill="none" stroke="#2b0b33" stroke-width="9" stroke-linecap="round"/>
-          <g fill="none" stroke="#2b0b33" stroke-width="6" stroke-linecap="round"><path d="M156 116V96H176M484 116V96H464M156 232V252H176M484 232V252H464"/></g>
-        </g>
-      </svg>
-      <div><h3>GlaucoScan Kids</h3><p class="ctx">Idea vincitrice regionale, Google Challenge Campania 2026, categoria Health</p><p>Una proposta per aiutare a riconoscere il glaucoma nei bambini con uno smartphone. L’esame può spaventarli, così l’ho immaginato come un gioco.</p><p class="tech">È un’idea progettuale, non ancora sviluppata.</p></div>
-    </article>
 
-    <article>
-      <svg viewBox="0 0 480 300" role="img" aria-label="Accuratezza su test: LinUCB 92,7%, Deep Q-Network iniziale 74,3%, Deep Q-Network finale 96,0%">
-        <rect width="480" height="300" fill="var(--bg)"/>
-        <g font-size="20" font-weight="500" fill="var(--ink)">
-          <text x="24" y="38">Accuratezza su dati di test</text>
-          <text x="24" y="78">DQN, prima versione</text><rect x="24" y="88" width="257" height="28" fill="var(--soft)"/><text x="291" y="109">74,3%</text>
-          <text x="24" y="152">LinUCB</text><rect x="24" y="162" width="321" height="28" fill="var(--soft)"/><text x="355" y="183">92,7%</text>
-          <text x="24" y="226">DQN, versione finale</text><rect x="24" y="236" width="332" height="28" fill="var(--hot)"/><text x="366" y="257" font-weight="700">96,0%</text>
-        </g>
-      </svg>
-      <h3>VirusTaxonomy CMAB</h3><p class="ctx">Strumenti formali per la bioinformatica, magistrale</p>
-      <p>Riconoscere la famiglia di un virus dal suo genoma, tra 22 possibili. Ho trattato ogni famiglia come il braccio di un contextual bandit e confrontato due agenti di reinforcement learning, LinUCB e Deep Q-Network, su sequenze scaricate dall’NCBI.</p>
-      <p class="tech">Python, PyTorch, scikit-learn, Biopython</p><a href="https://github.com/CPezz27/VirusTaxonomy_CMAB">Codice e relazione su GitHub</a>
-    </article>
+  <article class="case" id="segnali">
+    <div class="txt">
+      <h3>Segnali stradali su un robot</h3>
+      <p class="ctx">Visione artificiale, magistrale, 2026. Gruppo di tre persone</p>
+      <p>Il modello dell’anno precedente falliva durante le prove. Abbiamo ripulito il dataset, portato le classi a 17 e spostato il calcolo sulla GPU della Jetson Nano con TensorRT.</p>
+      <h4>La scelta che ha contato</h4>
+      <p>Il modello scambiava destra e sinistra. Durante l’addestramento YOLO specchia le immagini in automatico, ma un segnale di svolta a sinistra, specchiato, diventa una svolta a destra. Abbiamo disattivato la specchiatura e la precisione media di rilevamento (mAP50) è salita dall’86,6% al 94,4%.</p>
+      <p class="tech">Python, YOLO, TensorRT, OpenCV, ROS</p>
+      <a class="go" href="https://github.com/CPezz27/FVAB_yolomodel">Codice e relazione su GitHub</a>
+    </div>
+    <div class="vis">
+      <div class="mirror" role="img" aria-label="Un segnale di svolta a sinistra con etichetta turn_left. Specchiato, mostra una svolta a destra ma conserva l’etichetta turn_left, che quindi è sbagliata.">
+        <div><svg viewBox="0 0 120 120"><use href="#sign"/></svg><code>turn_left</code><span>Immagine originale</span></div>
+        <div><svg viewBox="0 0 120 120"><use href="#sign" transform="matrix(-1 0 0 1 120 0)"/></svg><code class="bad">turn_left</code><span>Specchiata: l’etichetta ora è sbagliata</span></div>
+      </div>
+      <figure class="bars pairs">
+        <figcaption>Stesso modello (YOLO 11s, 320 px), prima e dopo
+          <span class="key"><i></i>con specchiatura <i class="on"></i>senza</span></figcaption>
+        <dl>
+          <div><dt>Precision</dt><dd style="--v:84.3">84,3%</dd><dd class="on" style="--v:93.6">93,6%</dd></div>
+          <div><dt>Recall</dt><dd style="--v:88.9">88,9%</dd><dd class="on" style="--v:92">92,0%</dd></div>
+          <div><dt>mAP50</dt><dd style="--v:86.6">86,6%</dd><dd class="on" style="--v:94.4">94,4%</dd></div>
+          <div><dt>mAP50-95</dt><dd style="--v:71.8">71,8%</dd><dd class="on" style="--v:79.9">79,9%</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </article>
 
-    <article>
-      <svg viewBox="0 0 480 300" role="img" aria-label="Illustrazione: fondo dell’occhio con due aree di lesione evidenziate">
-        <rect width="480" height="300" fill="#2b0b33"/><circle cx="240" cy="150" r="134" fill="#d8456c"/><circle cx="222" cy="140" r="104" fill="#f56d6d"/>
-        <g fill="none" stroke="#8f1249" stroke-linecap="round"><path stroke-width="7" d="M316 146C292 96 250 62 196 58M316 152C290 206 250 238 192 242"/><path stroke-width="4" d="M262 82C232 92 204 92 168 88M254 222C226 206 198 206 164 214M318 140C332 104 334 78 322 52M318 158C334 190 336 222 324 246"/><path stroke-width="2.5" d="M214 91C200 106 186 112 164 116M210 208C198 194 180 186 160 186M322 150H360"/></g>
-        <circle cx="318" cy="149" r="25" fill="#ffd0b0"/><circle cx="322" cy="149" r="11" fill="#fff"/><circle cx="196" cy="150" r="17" fill="#d8456c"/>
-        <g fill="#ffe9a8"><circle cx="246" cy="118" r="6"/><circle cx="260" cy="126" r="4"/><circle cx="250" cy="132" r="4"/></g><g fill="#701d5e"><circle cx="232" cy="188" r="7"/><circle cx="246" cy="180" r="4"/></g>
-        <g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"><ellipse cx="252" cy="125" rx="25" ry="22"/><ellipse cx="238" cy="185" rx="24" ry="19"/></g>
-      </svg>
-      <h3>Diagnosi della retinopatia diabetica</h3><p class="ctx">Tesi triennale</p>
-      <p>Un sistema che analizza immagini del fondo oculare in due passaggi: una U-Net individua le lesioni, una EfficientNet-B3 stima il livello di gravità.</p>
-      <p class="tech">Python, PyTorch, scikit-learn, pandas</p><a href="https://github.com/CPezz27/automated_diabetic_disgnosis_in_vr">Codice su GitHub</a>
-    </article>
+  <article class="case" id="touchless">
+    <div class="txt">
+      <h3>TouchlessMedViewer</h3>
+      <p class="ctx">Magistrale, 2026. Progetto individuale</p>
+      <p>In sala operatoria toccare un mouse compromette la sterilità. Questo visualizzatore si comanda a gesti davanti a una webcam: si apre un referto unendo pollice e indice, si ingrandisce con due mani, si ruota un organo in&nbsp;3D trascinandolo.</p>
+      <h4>La scelta che ha contato</h4>
+      <p>Una mano a mezz’aria non sta mai ferma del tutto, e il sistema può leggere gesti che nessuno ha fatto. Il cursore segue la media degli ultimi 5 fotogrammi. Se la mano riposa per 10 fotogrammi, i gesti vengono ignorati.</p>
+      <p class="tech">Python, MediaPipe, OpenCV, VTK, Pygame, DICOM</p>
+      <a class="go" href="https://github.com/CPezz27/TouchlessMedViewer">Codice su GitHub</a>
+    </div>
+    <figure class="vis spin">
+      <div class="stage" id="stage"><div class="model" id="model" role="img" aria-label="Modello 3D dell’apparato digerente visualizzato da TouchlessMedViewer"></div><i id="cursor" aria-hidden="true"></i></div>
+      <label for="angle">Ruota il modello</label>
+      <input type="range" id="angle" min="0" max="23" value="2" step="1">
+      <figcaption>Immagini generate dall’applicazione. Trascina il modello per girarlo.</figcaption>
+    </figure>
+  </article>
 
-    <article>
-      <svg viewBox="0 0 480 300" role="img" aria-label="Illustrazione: una maglia provata su un avatar">
-        <rect width="480" height="300" fill="#701d5e"/><path d="M0 0H480V300H300C360 210 180 120 0 170z" fill="#a82a69"/>
-        <ellipse cx="312" cy="284" rx="96" ry="12" fill="#3d1446"/>
-        <g fill="#ffc6a3"><circle cx="312" cy="58" r="27"/><path d="M300 80h24v22h-24zM258 112 236 186 250 192 278 130zM366 112 388 186 374 192 346 130zM280 176h64l-6 106h-20l-6-74-6 74h-20z"/></g>
-        <path d="M290 98Q312 114 334 98L372 112 384 152 354 160V206H270V160L240 152 252 112z" fill="#fff"/><path d="M354 160V206H270V192Q330 194 338 104L372 112 384 152z" fill="#ffd9c4"/>
-        <path d="M108 74a11 11 0 1 1 13 11v10l58 32H62l58-32" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M98 118Q120 134 142 118L180 132 192 172 162 180V230H78V180L48 172 60 132z" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 7"/>
-        <path d="M202 176h28m-10-10 10 10-10 10" fill="none" stroke="#ffc6a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <h3>DressMeNow</h3><p class="ctx">Ingegneria del software, triennale, progetto di gruppo</p>
-      <p>Un negozio di abbigliamento online in cui provi i capi su un avatar, per scegliere meglio la taglia e ridurre i resi. Include una ricerca dei prodotti in linguaggio naturale.</p>
-      <p class="tech">Python, Flask, MySQL, HTML, CSS, JavaScript</p><a href="https://github.com/CPezz27/DressMeNow">Codice su GitHub</a>
-    </article>
+  <article class="case" id="virus">
+    <div class="txt">
+      <h3>Dal genoma alla famiglia del virus</h3>
+      <p class="ctx">Strumenti formali per la bioinformatica, magistrale, 2026. Progetto individuale</p>
+      <p>Dato un genoma scaricato dall’NCBI, il modello deve indicare la famiglia giusta tra 22. Ho trattato ogni famiglia come il braccio di un contextual bandit e confrontato due agenti di reinforcement learning, LinUCB e Deep Q-Network (DQN).</p>
+      <h4>La scelta che ha contato</h4>
+      <p>La prima DQN dava peso alle ricompense future, ma classificare un virus non cambia quello successivo. Ho azzerato quel peso (gamma), rivisto gli altri parametri della rete, e l’accuratezza è passata dal 74,3% al 96,0%.</p>
+      <p class="tech">Python, PyTorch, scikit-learn, Biopython</p>
+      <a class="go" href="https://github.com/CPezz27/VirusTaxonomy_CMAB">Codice e relazione su GitHub</a>
+    </div>
+    <figure class="vis bars">
+      <figcaption>Accuratezza sui dati di test</figcaption>
+      <dl>
+        <div><dt>DQN, prima versione</dt><dd style="--v:74.3">74,3%</dd></div>
+        <div><dt>LinUCB, configurazione migliore</dt><dd style="--v:92.7">92,7%</dd></div>
+        <div><dt>DQN con gamma a zero</dt><dd class="on" style="--v:96">96,0%</dd></div>
+      </dl>
+    </figure>
+  </article>
 
-    <article>
-      <svg viewBox="0 0 480 300" role="img" aria-label="Illustrazione: un campo da calcio con i tre esiti possibili, casa, pareggio e trasferta">
-        <rect width="480" height="300" fill="#f56d6d"/><path d="M0 0H80V300H0zM160 0h80V300h-80zM320 0h80V300h-80z" fill="#ff927a"/>
-        <g fill="none" stroke="#fff" stroke-width="4"><rect x="22" y="22" width="436" height="256"/><path d="M240 22V278M22 82H92V218H22M458 82H388V218H458"/><circle cx="240" cy="150" r="58"/></g>
-        <g font-size="38" font-weight="700" text-anchor="middle"><circle cx="122" cy="150" r="42" fill="#2b0b33"/><text x="122" y="163" fill="#fff">H</text><circle cx="240" cy="150" r="42" fill="#fff"/><text x="240" y="163" fill="#2b0b33">D</text><circle cx="358" cy="150" r="42" fill="#701d5e"/><text x="358" y="163" fill="#fff">A</text></g>
+  <article class="case" id="scouting">
+    <div class="txt">
+      <h3>Scouting calcistico</h3>
+      <p class="ctx">Basi di dati 2, magistrale, 2026. Progetto individuale</p>
+      <p>Una web app per cercare, classificare e confrontare i calciatori dei cinque maggiori campionati europei, stagione 2022/23. Porta i dati dai CSV grezzi a MongoDB, ne controlla la validità e li rende consultabili dal browser.</p>
+      <h4>La scelta che ha contato</h4>
+      <p>Avevo creato indici su misura per ogni ruolo, poi li ho messi alla prova. Su una raccolta così piccola la query con gli indici è più lenta di quella che legge tutto. Prima si misura, poi si ottimizza.</p>
+      <p class="tech">Python, MongoDB, Flask, Docker</p>
+      <a class="go" href="https://github.com/CPezz27/ScoutingCalcistico">Codice su GitHub</a>
+    </div>
+    <figure class="vis bars ms">
+      <figcaption>Tempo medio della stessa query, 5 esecuzioni</figcaption>
+      <dl>
+        <div><dt>Con gli indici</dt><dd style="--v:95">3,8 ms</dd></div>
+        <div><dt>Senza indici</dt><dd class="on" style="--v:25">1,0 ms</dd></div>
+      </dl>
+    </figure>
+  </article>
+
+  <article class="case" id="retina">
+    <div class="txt">
+      <h3>Diagnosi della retinopatia diabetica</h3>
+      <p class="ctx">Tesi triennale, 2025</p>
+      <p>Il sistema analizza le immagini del fondo oculare in due passaggi: una U-Net individua le lesioni, una EfficientNet-B3 stima il grado di gravità, da 0 a 4.</p>
+      <h4>La scelta che ha contato</h4>
+      <p>Per un medico un numero senza spiegazione serve a poco. Con Grad-CAM si vede quali zone dell’immagine hanno pesato sulla stima.</p>
+      <p class="tech">Python, PyTorch, scikit-learn, pandas</p>
+      <a class="go" href="https://github.com/CPezz27/automated_diabetic_diagnosis">Codice su GitHub</a>
+    </div>
+    <figure class="vis eye">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Disegno di un fondo oculare con due gruppi di lesioni cerchiati">
+        <defs><radialGradient id="fundus" cx=".42" cy=".42" r=".62"><stop offset="0" stop-color="#e98a5b"/><stop offset=".7" stop-color="#cf5f3c"/><stop offset="1" stop-color="#8f3523"/></radialGradient></defs>
+        <circle cx="150" cy="150" r="142" fill="url(#fundus)"/>
+        <g fill="none" stroke="#8c2a1e" stroke-linecap="round"><path stroke-width="7" d="M226 146C202 96 160 60 98 52M226 152C200 208 160 242 94 250"/><path stroke-width="4" d="M174 80C142 92 112 92 72 86M166 224C136 206 106 206 68 216M228 140C242 104 244 76 232 48M228 158C244 192 246 226 234 254"/><path stroke-width="2.5" d="M124 90C110 106 94 112 70 118M120 210C108 194 88 186 66 186M232 150H272"/></g>
+        <circle cx="228" cy="149" r="25" fill="#fbd7a6"/><circle cx="232" cy="149" r="11" fill="#fff4dd"/><circle cx="104" cy="150" r="19" fill="#a8412b"/>
+        <g fill="#ffe59a"><circle cx="154" cy="114" r="6"/><circle cx="169" cy="123" r="4.5"/><circle cx="158" cy="130" r="4"/></g><g fill="#5f1610"><circle cx="138" cy="190" r="7"/><circle cx="153" cy="182" r="4.5"/></g>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"><ellipse cx="160" cy="122" rx="27" ry="23"/><ellipse cx="145" cy="187" rx="25" ry="20"/></g>
       </svg>
-      <h3>CalcioPredict</h3><p class="ctx">Fondamenti di intelligenza artificiale, triennale</p>
-      <p>Prevede l’esito di una partita (vittoria in casa, pareggio, vittoria in trasferta) a partire dalle due squadre. Il risultato finale arriva dal voto combinato di più classificatori.</p>
-      <p class="tech">Python, scikit-learn</p>
-    </article>
+      <ol>
+        <li><b>U-Net</b> segna le lesioni sull’immagine</li>
+        <li><b>EfficientNet-B3</b> stima la gravità
+          <span class="grade" role="img" aria-label="Scala da 0 a 4, con il grado 2 evidenziato come esempio"><i>0</i><i>1</i><i class="on">2</i><i>3</i><i>4</i></span></li>
+      </ol>
+      <figcaption>Disegno ed esito sono un esempio.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="plate kids" id="glaucoscan">
+  <div class="in">
+    <div>
+      <h2>GlaucoScan Kids</h2>
+      <p class="win">Idea vincitrice regionale alla Google Challenge Campania 2026, categoria Health</p>
+      <p>Riconoscere il glaucoma nei bambini con uno smartphone. L’esame può spaventarli, così l’ho immaginato come un gioco. Per ora è una proposta, non ancora sviluppata.</p>
+    </div>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Disegno: uno smartphone inquadra un occhio, con delle stelle attorno">
+      <defs><clipPath id="lid"><path d="M126 152C176 66 344 66 394 152 344 236 176 236 126 152z"/></clipPath><path id="star" d="M0-20 6-6 20-5 9 5 12 19 0 11-12 19-9 5-20-5-6-6z"/></defs>
+      <g fill="#0b4fb0"><use href="#star" transform="translate(30 66) rotate(-12)"/><use href="#star" transform="translate(490 92) rotate(14) scale(1.35)"/><use href="#star" transform="translate(28 236) rotate(20) scale(.8)"/><use href="#star" transform="translate(478 246) rotate(-8) scale(.7)"/></g>
+      <g transform="rotate(-5 260 152)">
+        <rect x="68" y="50" width="400" height="224" rx="32" fill="#c98662"/>
+        <rect x="58" y="38" width="400" height="224" rx="32" fill="#12161c"/><rect x="72" y="52" width="372" height="196" rx="20" fill="#dbe9fb"/>
+        <g clip-path="url(#lid)"><rect x="120" y="60" width="280" height="180" fill="#fff"/><circle cx="260" cy="150" r="64" fill="#0b4fb0"/><circle cx="260" cy="150" r="48" fill="#3f86e6"/><circle cx="260" cy="150" r="28" fill="#12161c"/><circle cx="281" cy="129" r="11" fill="#fff"/><path d="M126 152C176 66 344 66 394 152 344 100 176 100 126 152z" fill="#12161c" opacity=".14"/></g>
+        <path d="M126 152C176 66 344 66 394 152" fill="none" stroke="#12161c" stroke-width="9" stroke-linecap="round"/>
+        <path d="M92 94V72h22M424 94V72h-22M92 206v22h22M424 206v22h-22" fill="none" stroke="#12161c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
   </div>
-</div></section>
+</section>
 
-<style>
-.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 6vw}
-.path h2{margin-bottom:24px}
-.path dl div{padding:16px 0;border-top:1px solid var(--line)}
-.path dl div:first-child{border-top:2px solid var(--ink)}
-.path dt{font-weight:700;font-size:20px}
-.path dd{color:var(--soft)}
-@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="percorso"><div class="in path">
-  <div><h2>Studi</h2><dl>
-    <div><dt>Laurea magistrale in informatica</dt><dd>Data science e machine learning<br>Università degli Studi di Salerno, dal 2025, conclusione prevista nel 2027</dd></div>
-    <div><dt>Laurea triennale in informatica</dt><dd>Università degli Studi di Salerno, 2021–2025</dd></div>
-    <div><dt>Liceo scientifico, scienze applicate</dt><dd>2016–2021</dd></div>
-  </dl></div>
-  <div><h2>Competenze</h2><dl>
-    <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, reti convoluzionali, U-Net, EfficientNet</dd></div>
-    <div><dt>Dati</dt><dd>pandas, NumPy, Matplotlib, SQL, Google Colab, Kaggle</dd></div>
-    <div><dt>Programmazione</dt><dd>Python e Java, poi C++, HTML e CSS, Flask, basi di JavaScript</dd></div>
+<section class="in more" id="altri">
+  <h2>Altri lavori</h2>
+  <ul>
+    <li><h3>DressMeNow</h3><p>Negozio di abbigliamento online in cui provi i capi su un avatar, con ricerca dei prodotti in linguaggio naturale. Progetto di gruppo di ingegneria del software.</p><p class="tech">Python, Flask, MySQL</p><a class="go" href="https://github.com/CPezz27/DressMeNow">Codice<span class="sr"> di DressMeNow</span></a></li>
+    <li><h3>Diagnosi oncologica</h3><p>Tre classificatori a confronto su campioni di tumore al seno. Il modello preferito è quello con la recall migliore, per non lasciarsi sfuggire i casi maligni.</p><p class="tech">Python, scikit-learn, pandas</p><a class="go" href="https://github.com/CPezz27/Oncological-Diagnostics">Codice<span class="sr"> di Diagnosi oncologica</span></a></li>
+    <li><h3>CalcioPredict</h3><p>Prevede l’esito di una partita dalle due squadre, con il voto combinato di più classificatori. Progetto di fondamenti di intelligenza artificiale.</p><p class="tech">Python, scikit-learn</p></li>
+  </ul>
+</section>
+
+<section class="in" id="competenze">
+  <h2>Competenze</h2>
+  <dl class="skills">
+    <div><dt>Visione artificiale</dt><dd>PyTorch, YOLO, U-Net, EfficientNet, OpenCV, MediaPipe</dd><dd class="used">Usate in <a href="#segnali">Segnali stradali</a>, <a href="#touchless">TouchlessMedViewer</a>, <a href="#retina">Retinopatia</a></dd></div>
+    <div><dt>Machine learning</dt><dd>scikit-learn, TensorFlow, reinforcement learning, PCA</dd><dd class="used">Usate in <a href="#virus">Dal genoma alla famiglia del virus</a></dd></div>
+    <div><dt>Dati</dt><dd>pandas, NumPy, Matplotlib, SQL, MongoDB</dd><dd class="used">Usate in <a href="#scouting">Scouting calcistico</a></dd></div>
+    <div><dt>Programmazione</dt><dd>Python e Java, poi C++, Flask, Docker, Git, HTML e CSS, basi di JavaScript</dd><dd class="used">Usate in <a href="#scouting">Scouting calcistico</a>, <a href="#altri">DressMeNow</a></dd></div>
+    <div><dt>Modelli su dispositivo</dt><dd>TensorRT, ROS, NVIDIA Jetson Nano</dd><dd class="used">Usate in <a href="#segnali">Segnali stradali</a></dd></div>
     <div><dt>Lingue</dt><dd>Italiano, inglese B2 (parlato B1), spagnolo A2</dd></div>
-    <div><dt>Fuori dallo studio</dt><dd>Calcio, lettura, serie TV e film, collezionismo</dd></div>
-  </dl></div>
-</div></section>
+  </dl>
+</section>
+
+<section class="in path" id="percorso">
+  <div>
+    <h2>Percorso</h2>
+    <p>Imparo soprattutto costruendo. Cerco un posto in cui lavorare su problemi concreti, con persone da cui imparare.</p>
+    <p>Fuori dallo studio: calcio, che è finito anche in due progetti, poi lettura, film, serie TV e collezionismo.</p>
+  </div>
+  <ol>
+    <li><span>2025–2027</span><div><h3>Laurea magistrale in informatica</h3><p>Data science e machine learning, Università degli Studi di Salerno. Conclusione prevista nel 2027</p></div></li>
+    <li><span>2021–2025</span><div><h3>Laurea triennale in informatica</h3><p>Università degli Studi di Salerno</p></div></li>
+    <li><span>2016–2021</span><div><h3>Liceo scientifico, scienze applicate</h3></div></li>
+  </ol>
+</section>
 </main>
 
-<style>
-.end{background:#3d1446;color:#ffe9dd}
-.end dl{margin-top:32px;border-top:1px solid #8a5a8c}
-.end dl div{display:flex;flex-wrap:wrap;gap:2px 24px;padding:16px 0;border-bottom:1px solid #8a5a8c;font-size:clamp(19px,2.4vw,24px)}
-.end dt{flex:0 0 7em;font-weight:700}
-.end dd{color:#e6bfcb}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;font-size:15px}
-.foot a{min-height:44px}
-</style>
-<footer class="band end" id="contatti"><div class="in">
-  <h2>Contatti</h2>
-  <dl>
-    <div><dt>Email</dt><dd><a href="mailto:divicocarlo97@gmail.com">divicocarlo97@gmail.com</a></dd></div>
-    <div><dt>GitHub</dt><dd><a href="https://github.com/CPezz27">CPezz27</a></dd></div>
-    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/carlo-di-vico/">carlo-di-vico</a></dd></div>
-  </dl>
-  <div class="foot"><span>Carlo di Vico, 2026</span><a href="#inizio">Torna all’inizio</a></div>
-</div></footer>
+<footer class="plate end" id="contatti">
+  <div class="in">
+    <h2>Contatti</h2>
+    <p>Per uno stage, un lavoro o una domanda su un progetto, scrivimi.</p>
+    <p class="mail"><a href="mailto:divicocarlo97@gmail.com">divicocarlo97@gmail.com</a> <button type="button" class="btn line" id="copy" hidden>Copia l’indirizzo</button></p>
+    <p class="acts"><a class="btn line" href="https://github.com/CPezz27">GitHub</a> <a class="btn line" href="https://www.linkedin.com/in/carlo-di-vico/">LinkedIn</a> <a class="top" href="#inizio">Torna all’inizio</a></p>
+  </div>
+</footer>
 
-<script>
-{
-const $=i=>document.getElementById(i),cv=$('map'),sv=$('path'),msg=$('msg');
-const day=['#ffc6a3','#ffb08f','#ff927a','#f56d6d','#d8456c','#a82a69','#701d5e','#3d1446'];
-const night=['#3a1240','#4d1649','#6c1c56','#932560','#c23a66','#ea6569','#ff9a80','#ffd0b0'];
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),mq=matchMedia('(prefers-color-scheme:dark)');
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-let W=0,H=0,S=1,pits=[],lr=.06,timer=0,last=null;
-
-// La superficie: una conca ampia, tre avvallamenti e una lieve ondulazione
-function f(x,y){
-  const m=pits[0];
-  let z=.42*Math.sqrt((x-m[0])**2+(y-m[1])**2+.05)+.018*Math.sin(x*9+y*4)+.018*Math.cos(y*11-x*3);
-  for(const [a,b,s,t,d] of pits)z-=d*Math.exp(-((x-a)**2)/(2*s*s)-((y-b)**2)/(2*t*t));
-  return z;
-}
-const grad=(x,y,e=1e-3)=>[(f(x+e,y)-f(x-e,y))/(2*e),(f(x,y+e)-f(x,y-e))/(2*e)];
-
-function draw(){
-  const r=cv.getBoundingClientRect();if(!r.width)return;
-  W=r.width;H=r.height;S=Math.min(W,H);
-  const w=W/S,h=H/S;
-  pits=W<760?[[w*.62,h*.68,.24,.2,.6],[w*.14,h*.8,.13,.13,.3],[w*.95,h*.46,.13,.13,.26]]
-            :[[w*.7,h*.56,.25,.21,.6],[w*.92,h*.2,.13,.12,.32],[w*.47,h*.76,.14,.11,.28]];
-  const k=Math.min(devicePixelRatio||1,1.5),cw=cv.width=Math.round(W*k),ch=cv.height=Math.round(H*k);
-  let lo=9,hi=-9;
-  for(let i=0;i<=60;i++)for(let j=0;j<=60;j++){const z=f(w*i/60,h*j/60);lo=Math.min(lo,z);hi=Math.max(hi,z)}
-  const dark=getComputedStyle(document.documentElement).colorScheme==='dark'||(document.documentElement.dataset.theme!=='light'&&mq.matches);
-  const pal=(dark?night:day).map(rgb),n=pal.length,c=cv.getContext('2d'),im=c.createImageData(cw,ch),q=S*k;
-  const row=new Float32Array(cw+1);let prev=null;
-  for(let j=0,p=0;j<ch;j++){
-    for(let i=0;i<=cw;i++)row[i]=(1-(f(i/q,j/q)-lo)/(hi-lo))*n;
-    for(let i=0;i<cw;i++,p+=4){
-      const v=row[i],g=Math.max(Math.abs(row[i+1]-v),prev?Math.abs(prev[i]-v):0)+1e-5;
-      const b=Math.max(0,Math.min(n-1,Math.floor(v))),t=Math.min(1,(v-b)/g),o=pal[Math.max(0,b-1)],e=pal[b];
-      const half=Math.abs(v-b-.5)/g,l=half<.6?.16:0;
-      for(let a=0;a<3;a++){const x=o[a]+(e[a]-o[a])*Math.max(0,t);im.data[p+a]=x+((dark?255:40)-x)*l}
-      im.data[p+3]=255;
-    }
-    prev=row.slice();
-  }
-  c.putImageData(im,0,0);
-  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(last)run(last[0]*w,last[1]*h,true);
-}
-
-function show(pts){
-  const d=pts.map(p=>(p[0]*S).toFixed(1)+','+(p[1]*S).toFixed(1)),[x,y]=d.at(-1).split(','),[a,b]=d[0].split(',');
-  sv.innerHTML=`<polyline points="${d.join(' ')}" fill="none" stroke="#2b0b33" stroke-width="6" stroke-linejoin="round"/><polyline points="${d.join(' ')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`+
-  pts.map(p=>`<circle cx="${p[0]*S}" cy="${p[1]*S}" r="2.6" fill="#fff"/>`).join('')+
-  `<circle cx="${a}" cy="${b}" r="6" fill="#2b0b33" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#2b0b33" stroke-width="3"/>`;
-}
-
-function run(x,y,now){
-  clearInterval(timer);last=[x*S/W,y*S/H];
-  const pts=[[x,y]],w=W/S,h=H/S;let end='';
-  for(let i=0;i<260&&!end;i++){
-    const g=grad(x,y);
-    if(Math.hypot(...g)<.025){end='min';break}
-    x-=lr*g[0];y-=lr*g[1];pts.push([x,y]);
-    if(x<-.1||y<-.1||x>w+.1||y>h+.1)end='out';
-  }
-  const m=pits[0],n=pts.length-1,s=n===1?'1 passo':n+' passi';
-  const txt=end==='out'?`Fuori mappa dopo ${s}: il passo è troppo lungo.`
-    :end!=='min'?`Dopo ${s} rimbalza ancora: con questo passo non si ferma.`
-    :Math.hypot(x-m[0],y-m[1])<.13?`Minimo globale raggiunto in ${s}. Tocca un altro punto.`
-    :`Fermo in un minimo locale dopo ${s}. Prova a partire da un altro punto.`;
-  if(now||calm.matches){show(pts);msg.textContent=txt;return}
-  let i=1;msg.textContent='In discesa…';
-  const by=Math.max(1,Math.ceil(pts.length/90));
-  timer=setInterval(()=>{i=Math.min(pts.length,i+by);show(pts.slice(0,i));if(i>=pts.length){clearInterval(timer);msg.textContent=txt}},28);
-}
-
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();run((e.clientX-r.left)/S,(e.clientY-r.top)/S)});
-const bs=[...document.querySelectorAll('.steps button')];
-bs.forEach(b=>b.addEventListener('click',()=>{lr=+b.dataset.lr;bs.forEach(o=>o.setAttribute('aria-pressed',o===b));if(last)run(last[0]*W/S,last[1]*H/S)}));
-let ow=0,oh=0;
-const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(Math.abs(r.width-ow)+Math.abs(r.height-oh)<2)return;ow=r.width;oh=r.height;draw()});
-draw();ow=W;oh=H;ro.observe(cv);
-run(W<760?W*.9/S:W*.95/S,W<760?H*.62/S:H*.74/S);
-const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-mq.addEventListener('change',draw);
-
-}
-</script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <g id="sign"><circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="60" cy="60" r="52" fill="#0b4fb0"/><path d="M76 92V66Q76 50 60 50H50" fill="none" stroke="#fff" stroke-width="13"/><path d="M54 28 24 50 54 72z" fill="#fff"/></g>
+</defs></svg>
 </body>
 </html>
