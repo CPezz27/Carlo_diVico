@@ -1,0 +1,9 @@
+# La versione completa del CV contiene indirizzo e data di nascita.
+# Resta sul computer di Carlo: non va su un sito pubblico.
+cv/cv-completo.html
+cv/*-completo.pdf
+
+# I PDF si rigenerano da cv/cv.html con cv/genera-pdf.sh.
+cv/*.pdf
+
+.DS_Store

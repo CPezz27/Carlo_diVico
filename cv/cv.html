@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Carlo di Vico, curriculum vitae</title>
+
+<!--
+  COME SI USA
+
+  1. Compila le parti segnate DA COMPLETARE qui sotto. Sono cinque.
+  2. Genera il PDF:  bash cv/genera-pdf.sh
+  3. Controlla che stia in due pagine. Lo script lo dice.
+
+  DUE VERSIONI, E PERCHE'.
+
+  Questo file e' la versione pubblica: niente indirizzo, niente data e luogo
+  di nascita. Finisce su GitHub Pages, quindi su Google, per sempre. Indirizzo
+  di casa e data di nascita pubblicati in chiaro sono esattamente i dati che
+  servono per rubare un'identita', e una volta indicizzati non si tolgono piu'.
+
+  Per le candidature ti serve la versione completa, che il tuo corso richiede
+  con i dati anagrafici. Fai cosi':
+
+    cp cv/cv.html cv/cv-completo.html
+
+  poi in cv-completo.html togli i commenti dal blocco DATI ANAGRAFICI qui
+  sotto e compilalo. Quel file e il suo PDF sono gia' esclusi dal repository
+  dal .gitignore: restano sul tuo computer e li allegheggi alle candidature.
+  Non toglierli dal .gitignore.
+-->
+
+<style>
+@font-face{font-family:Overpass;src:url(../fonts/overpass.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:14mm 15mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:Overpass,system-ui,sans-serif;color:#12161c;font-size:9.6pt;line-height:1.42}
+body{max-width:180mm;margin:0 auto}
+
+a{color:#0b4fb0;text-decoration:none}
+
+/* intestazione */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12mm;
+     border-bottom:2px solid #12161c;padding-bottom:3mm;margin-bottom:4mm}
+h1{font-size:19pt;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.ruolo{font-size:10pt;color:#4b5563;margin-top:1mm}
+.recapiti{text-align:right;font-size:8.6pt;line-height:1.6;white-space:nowrap}
+
+/* sezioni */
+h2{font-size:8.4pt;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+   color:#0b4fb0;margin:4.5mm 0 1.8mm;padding-bottom:.8mm;border-bottom:1px solid #d3d8df}
+h2:first-of-type{margin-top:0}
+
+.voce{margin-bottom:2.6mm;break-inside:avoid}
+.voce:last-child{margin-bottom:0}
+.riga{display:flex;justify-content:space-between;align-items:baseline;gap:6mm}
+.titolo{font-weight:700;font-size:10pt}
+.quando{font-size:8.4pt;color:#4b5563;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dove{font-size:9pt;color:#4b5563;margin-bottom:.6mm}
+.voce p{margin-top:.5mm}
+.voce ul{margin:.8mm 0 0 4.2mm}
+.voce li{margin-bottom:.4mm}
+
+/* competenze */
+dl.griglia{display:grid;grid-template-columns:38mm 1fr;gap:1.3mm 5mm}
+dl.griglia dt{font-weight:700}
+dl.griglia dd{color:#2b3138}
+
+.nota{font-size:8pt;color:#4b5563;margin-top:1.5mm}
+
+/* segnaposto: spariscono appena compili */
+.todo{background:#fff3cd;border-left:3px solid #d39e00;padding:1.6mm 2.4mm;
+      margin:1.5mm 0;font-size:8.6pt;color:#5c4600}
+.todo b{color:#3d2f00}
+.todo p+p{margin-top:1.4mm}
+
+@media print{.todo{background:#fff3cd !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>Carlo di Vico</h1>
+    <div class="ruolo">Laureando magistrale in informatica, data science e machine learning</div>
+  </div>
+  <div class="recapiti">
+    divicocarlo97@gmail.com<br>
+    <a href="https://github.com/CPezz27">github.com/CPezz27</a><br>
+    <a href="https://www.linkedin.com/in/carlo-di-vico/">linkedin.com/in/carlo-di-vico</a><br>
+    <a href="https://cpezz27.github.io/Carlo_diVico/">cpezz27.github.io/Carlo_diVico</a>
+  </div>
+</header>
+
+<!-- ==========================================================
+     DATI ANAGRAFICI — solo nella versione completa.
+     Togli questo commento in cv-completo.html e compila.
+     Il tuo corso li richiede tutti: senza, e' un errore grave.
+
+<h2>Dati anagrafici</h2>
+<dl class="griglia">
+  <dt>Indirizzo</dt><dd>via, numero, CAP, comune (PR)</dd>
+  <dt>Nato a</dt><dd>comune (PR), il gg/mm/aaaa</dd>
+  <dt>Nazionalità</dt><dd>italiana</dd>
+  <dt>Telefono</dt><dd>+39 ...</dd>
+</dl>
+     ========================================================== -->
+
+<h2>Formazione</h2>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Laurea magistrale in informatica</span>
+    <span class="quando">2025 – 2027 (in corso)</span>
+  </div>
+  <div class="dove">Università degli Studi di Salerno — curriculum data science e machine learning</div>
+  <div class="todo">
+    <b>DA COMPLETARE 1.</b> Titolo della tesi e relatore. Il tuo corso li
+    richiede. La tesi è il progetto sulla retinopatia diabetica qui sotto:
+    scrivi il titolo esatto e il nome del relatore.
+  </div>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Laurea triennale in informatica</span>
+    <span class="quando">2021 – 2025</span>
+  </div>
+  <div class="dove">Università degli Studi di Salerno</div>
+  <div class="todo">
+    <b>DA COMPLETARE 2.</b> Voto di laurea. Se non ti convince, puoi ometterlo:
+    non è obbligatorio, ma se manca mettiti in conto la domanda al colloquio.
+  </div>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Liceo scientifico, scienze applicate</span>
+    <span class="quando">2016 – 2021</span>
+  </div>
+</div>
+
+<h2>Progetti</h2>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Riconoscimento di segnali stradali a bordo di un robot</span>
+    <span class="quando">2026</span>
+  </div>
+  <div class="dove">Progetto di gruppo, visione artificiale e biometria · <a href="https://github.com/CPezz27/FVAB_yolomodel">github.com/CPezz27/FVAB_yolomodel</a></div>
+  <ul>
+    <li>Ricostruito un dataset ereditato che faceva fallire il modello dell'anno
+        precedente: immagini non pertinenti, riquadri che coprivano l'immagine
+        intera, classi dal 5% al 22%, duplicati fra addestramento e test.</li>
+    <li>Individuata la causa degli errori fra destra e sinistra: YOLO specchia
+        le immagini per default, e un segnale di svolta specchiato mantiene
+        l'etichetta sbagliata. Disattivandola, mAP50 dall'86,6% al 94,4%.</li>
+    <li>Da 2 a 25 fotogrammi al secondo su NVIDIA Jetson Nano, convertendo il
+        modello in TensorRT e scrivendo l'inferenza su TensorRT e PyCUDA.</li>
+  </ul>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Classificazione di famiglie virali da genoma</span>
+    <span class="quando">2026</span>
+  </div>
+  <div class="dove">Progetto individuale, bioinformatica · <a href="https://github.com/CPezz27/VirusTaxonomy_CMAB">github.com/CPezz27/VirusTaxonomy_CMAB</a></div>
+  <ul>
+    <li>1.240 genomi dall'NCBI, 22 famiglie, rappresentati come frequenze di
+        k-meri ridotte con PCA; confronto fra LinUCB e Deep Q-Network.</li>
+    <li>Riconosciuto che il problema non ha ricompense future — classificare un
+        virus non influenza il successivo — e azzerato gamma: accuratezza dal
+        74,3% al 96,0%.</li>
+  </ul>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Diagnosi automatica di retinopatia diabetica</span>
+    <span class="quando">2026 – 2027</span>
+  </div>
+  <div class="dove">Tesi magistrale · <a href="https://github.com/CPezz27/automated_diabetic_diagnosis">github.com/CPezz27/automated_diabetic_diagnosis</a></div>
+  <ul>
+    <li>Segmentazione delle lesioni retiniche con U-Net e classificazione del
+        grado di gravità con EfficientNet-B3 su dataset IDRiD.</li>
+    <li>Grad-CAM per mostrare su quali zone dell'immagine il modello basa la
+        decisione: in ambito clinico una diagnosi senza spiegazione non serve.</li>
+  </ul>
+  <div class="todo">
+    <b>DA COMPLETARE 3.</b> Un numero per la tesi, se decidi di metterlo. Oggi
+    l'unico dato è la validazione: 67,5% di accuratezza, F1 macro 0,548, e non
+    esiste una valutazione sul test set ufficiale di IDRiD. Le opzioni sono
+    dichiararlo come numero di validazione, valutare il test set, oppure
+    lasciare il progetto senza numeri. Non mettere una cifra che non puoi
+    difendere a un colloquio.
+  </div>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">Scouting calcistico</span>
+    <span class="quando">2025</span>
+  </div>
+  <div class="dove">Progetto individuale, basi di dati · <a href="https://github.com/CPezz27/ScoutingCalcistico">github.com/CPezz27/ScoutingCalcistico</a></div>
+  <ul>
+    <li>Ricerca di giocatori su MongoDB con Flask e Docker Compose. Indici
+        mirati sulle query più frequenti: da 3,8 ms a 1,0 ms.</li>
+  </ul>
+</div>
+
+<div class="voce">
+  <div class="riga">
+    <span class="titolo">TouchlessMedViewer</span>
+    <span class="quando">2025</span>
+  </div>
+  <div class="dove">Progetto individuale · <a href="https://github.com/CPezz27/TouchlessMedViewer">github.com/CPezz27/TouchlessMedViewer</a></div>
+  <ul>
+    <li>Navigazione di immagini DICOM a gesti con MediaPipe e VTK, pensata per
+        chi ha le mani sterili. Media mobile sui fotogrammi per stabilizzare il
+        puntatore ed evitare gesti involontari.</li>
+  </ul>
+</div>
+
+<h2>Competenze tecniche</h2>
+<dl class="griglia">
+  <dt>Linguaggi</dt><dd>Python, Java, C++, SQL, HTML e CSS, basi di JavaScript</dd>
+  <dt>Visione artificiale</dt><dd>PyTorch, YOLO, U-Net, EfficientNet, OpenCV, MediaPipe, Grad-CAM</dd>
+  <dt>Machine learning</dt><dd>scikit-learn, TensorFlow, reinforcement learning, PCA</dd>
+  <dt>Dati</dt><dd>pandas, NumPy, Matplotlib, MongoDB, MySQL</dd>
+  <dt>Modelli su dispositivo</dt><dd>TensorRT, ROS, NVIDIA Jetson Nano</dd>
+  <dt>Strumenti</dt><dd>Git, Docker, Flask, pytest</dd>
+</dl>
+
+<h2>Lingue</h2>
+<dl class="griglia">
+  <dt>Italiano</dt><dd>madrelingua</dd>
+  <dt>Inglese</dt><dd>comprensione e scritto B2, parlato B1</dd>
+  <dt>Spagnolo</dt><dd>A2</dd>
+</dl>
+<p class="nota">Livelli del Quadro comune europeo di riferimento.</p>
+
+<h2>Competenze trasversali</h2>
+
+<div class="todo">
+  <p><b>DA COMPLETARE 4, e scrivile tu.</b> Gli appunti del tuo corso segnano
+  come errore grave le competenze trasversali generate con un chatbot, quindi
+  qui non le scrivo io: andrebbero contro la regola e si riconoscono. Servono
+  due gruppi separati, due o tre righe ciascuno, e ogni affermazione
+  appoggiata a qualcosa che sta già in questo CV.</p>
+
+  <p><b>Relazionali e di comunicazione.</b> Pensa al progetto dei segnali
+  stradali: eravate in tre, avete ripreso il lavoro di un altro gruppo e avete
+  dovuto dire che il dataset era da rifare. Com'è andata quella discussione?
+  Pensa a DressMeNow, dove la tua parte doveva incastrarsi con quella degli
+  altri. Quello è materiale vero.</p>
+
+  <p><b>Organizzative.</b> Hai portato avanti progetti individuali lunghi, con
+  una ricerca di iperparametri fatta a mano e documentata test per test. Come
+  hai deciso cosa provare e quando fermarti?</p>
+
+  <p>Regola pratica: se una frase potrebbe stare nel CV di chiunque, toglila.
+  «Ottime doti comunicative» non dice niente. «Ho proposto al gruppo di
+  rifare il dataset invece di continuare a cambiare modello» dice tutto.</p>
+</div>
+
+<h2>Informazioni utili</h2>
+<div class="todo">
+  <b>DA COMPLETARE 5.</b> Patente e disponibilità a trasferte, se le hai.
+  Eventuali tirocini, PCTO o lavori: vanno qui o in una sezione dedicata, non
+  fra le esperienze professionali se erano formativi. Se non c'è niente,
+  cancella questa sezione: meglio vuota che riempita.
+</div>
+
+<p class="nota" style="margin-top:5mm;border-top:1px solid #d3d8df;padding-top:2mm">
+  Autorizzo il trattamento dei miei dati personali presenti nel curriculum
+  vitae ai sensi del Regolamento (UE) 2016/679 e del D.Lgs. 196/2003.
+</p>
+<p class="nota">
+  <b>Da firmare.</b> La liberatoria va firmata: il tuo corso la richiede. Sul
+  PDF che invii, firma a mano e scansiona, oppure aggiungi una firma digitale.
+</p>
+
+</body>
+</html>
