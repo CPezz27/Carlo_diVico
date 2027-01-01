@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cpezz27.github.io/Carlo_diVico/sitemap.xml
